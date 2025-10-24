@@ -1,0 +1,124 @@
+/*
+
+COLOR PALETTE
+
+WHITE: #FEFEFE
+BLACK: #000000
+TEXT INPUT BACKGROUND: #EEEEEE
+ADD BUTTON: #FFCC68
+DELETE BUTTON: #FF9548
+CHORE: #FBDF7C
+
+*/
+
+:root {
+  --clr-white: #fefefe;
+  --clr-black: #000;
+  --clr-text-input-bg: #eee;
+  --clr-btn-add: #ffcc68;
+  --clr-btn-delete: #ff9458;
+  --clr-chore: #fbdf7c;
+}
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 800px;
+  margin-inline: auto;
+  background-color: var(--clr-white);
+  text-align: center;
+}
+
+h1 {
+  font-family: "Concert One", cursive;
+}
+
+button {
+  font-family: "Inter", sans-serif;
+}
+img {
+  display: block;
+  width: 100%;
+}
+/* ChoreList header container */
+
+.container {
+  margin: 20px 50px;
+  display: grid;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.container__chore-input {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr;
+  align-items: stretch; /* makes children the same height */
+  gap: 4px; /* optional spacing between input and buttons */
+}
+
+input,
+#btn-add,
+#btn-delete {
+  padding: 16px 8px;
+  text-align: center;
+  border: none;
+  border-radius: 8px;
+  min-height: 64px;
+  font-family: "Inter", sans-serif;
+}
+input {
+  background-color: var(--clr-text-input-bg);
+  font-size: 1.5em;
+}
+
+#btn-add {
+  background-color: var(--clr-btn-add);
+}
+#btn-delete {
+  background-color: var(--clr-btn-delete);
+}
+
+/* Chores List */
+.chores-container {
+  display: grid;
+  gap: 5px;
+  margin: 20px 50px;
+}
+.chore-card {
+  background-color: var(--clr-btn-add);
+  padding: 20px;
+  border-radius: 12px;
+  display: grid;
+  align-items: center;
+  line-height: 1.25;
+  grid-template-columns: auto 1fr;
+  font-family: "Inter", sans-serif;
+  color: var(--clr-black);
+  text-align: left;
+}
+.chore-card__datetime {
+  font-size: 0.925rem;
+  border-right: 2px solid black;
+  padding-right: 15px;
+}
+.chore-card__text {
+  order: 1;
+  word-break: break-word;
+  max-width: 100%; /* constrain width within its grid cell */
+  margin-left: 15px;
+}
+
+.chore-card.selected {
+  background-color: var(--clr-btn-delete);
+}
+
+.chore-card::selection,
+.chore-card p::selection {
+  background-color: transparent; /* no blue highlight */
+  color: inherit; 
+}
